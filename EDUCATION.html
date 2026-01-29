@@ -1,0 +1,1444 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>আসো শিখি - SSC প্রশ্ন ব্যাংক ও সম্পূর্ণ শিক্ষা</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #4361ee;
+            --secondary: #3a0ca3;
+            --accent: #4cc9f0;
+            --success: #4ade80;
+            --danger: #f43f5e;
+            --warning: #f59e0b;
+            --dark: #1e293b;
+            --light: #f8fafc;
+            --glass-bg: rgba(255, 255, 255, 0.1);
+            --glass-border: rgba(255, 255, 255, 0.2);
+            --shadow-lg: 0 20px 60px rgba(0, 0, 0, 0.3);
+            --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.2);
+            --blur: blur(20px);
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            padding: 0;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* থ্রিডি ব্যাকগ্রাউন্ড এলিমেন্টস */
+        .bg-element {
+            position: fixed;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            z-index: -1;
+        }
+
+        .bg-1 {
+            width: 400px;
+            height: 400px;
+            top: -200px;
+            right: -200px;
+            background: radial-gradient(circle, rgba(108, 99, 255, 0.15) 0%, transparent 70%);
+        }
+
+        .bg-2 {
+            width: 300px;
+            height: 300px;
+            bottom: -150px;
+            left: -150px;
+            background: radial-gradient(circle, rgba(54, 209, 220, 0.15) 0%, transparent 70%);
+        }
+
+        .bg-3 {
+            width: 250px;
+            height: 250px;
+            top: 50%;
+            left: 10%;
+            background: radial-gradient(circle, rgba(255, 101, 132, 0.1) 0%, transparent 70%);
+        }
+
+        /* নেভিগেশন বার */
+        .navbar {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+        }
+
+        .logo-text h2 {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-weight: 700;
+            font-size: 24px;
+        }
+
+        .logo-text p {
+            color: #64748b;
+            font-size: 12px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            font-size: 16px;
+            transition: color 0.3s;
+            padding: 8px 15px;
+            border-radius: 8px;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+            background: rgba(67, 97, 238, 0.1);
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        /* লগইন কন্টেইনার */
+        .login-container {
+            width: 100%;
+            max-width: 480px;
+            animation: fadeInUp 0.8s ease;
+            margin: 50px auto;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .login-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 24px;
+            padding: 50px 40px;
+            box-shadow: var(--shadow-lg);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .login-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+        }
+
+        /* অ্যাপ হেডার */
+        .app-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .app-logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .logo-icon-large {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 28px;
+            box-shadow: 0 10px 20px rgba(67, 97, 238, 0.3);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        .app-title h1 {
+            font-size: 36px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .app-title p {
+            color: #64748b;
+            font-size: 16px;
+            margin-top: 5px;
+        }
+
+        /* ফর্ম স্টাইল */
+        .form-group {
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .form-label {
+            display: block;
+            color: var(--dark);
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 15px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 16px 20px;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            background: white;
+            color: var(--dark);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.1);
+        }
+
+        .form-control::placeholder {
+            color: #94a3b8;
+        }
+
+        .input-with-icon {
+            position: relative;
+        }
+
+        .input-with-icon i {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #94a3b8;
+        }
+
+        .input-with-icon input {
+            padding-left: 50px;
+        }
+
+        /* চেকবক্স এবং লিঙ্ক */
+        .form-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .remember-me {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .remember-me input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            border-radius: 4px;
+            accent-color: var(--primary);
+        }
+
+        .remember-me label {
+            color: var(--dark);
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        .forgot-password {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 15px;
+            transition: color 0.3s ease;
+        }
+
+        .forgot-password:hover {
+            color: var(--secondary);
+            text-decoration: underline;
+        }
+
+        /* লগইন বাটন */
+        .login-btn {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 17px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(67, 97, 238, 0.3);
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+        }
+
+        .login-btn:active {
+            transform: translateY(-1px);
+        }
+
+        /* বিভাজক */
+        .divider {
+            display: flex;
+            align-items: center;
+            margin: 30px 0;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: #e2e8f0;
+        }
+
+        .divider span {
+            padding: 0 20px;
+            color: #94a3b8;
+            font-size: 14px;
+        }
+
+        /* সোশাল লগইন বাটন */
+        .social-login {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .social-btn {
+            padding: 15px;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            background: white;
+            color: var(--dark);
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .social-btn:hover {
+            border-color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .social-btn.facebook {
+            color: #1877F2;
+        }
+
+        .social-btn.google {
+            color: #DB4437;
+        }
+
+        /* রেজিস্ট্রেশন লিঙ্ক */
+        .register-link {
+            text-align: center;
+            color: #64748b;
+            font-size: 15px;
+        }
+
+        .register-link a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            margin-left: 5px;
+            transition: color 0.3s ease;
+        }
+
+        .register-link a:hover {
+            color: var(--secondary);
+            text-decoration: underline;
+        }
+
+        /* কপিরাইট */
+        .copyright {
+            text-align: center;
+            margin-top: 30px;
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        /* মূল কন্টেন্ট এলাকা */
+        .main-content {
+            display: none;
+            padding: 30px 5%;
+            background: rgba(255, 255, 255, 0.95);
+            min-height: calc(100vh - 80px);
+        }
+
+        .welcome-section {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 30px;
+            background: linear-gradient(135deg, rgba(67, 97, 238, 0.1), rgba(58, 12, 163, 0.1));
+            border-radius: 20px;
+        }
+
+        .welcome-section h1 {
+            color: var(--secondary);
+            margin-bottom: 15px;
+            font-size: 36px;
+        }
+
+        .welcome-section p {
+            color: #64748b;
+            font-size: 18px;
+            max-width: 800px;
+            margin: 0 auto 20px;
+        }
+
+        /* বিভাগ কার্ড */
+        .departments {
+            margin-bottom: 50px;
+        }
+
+        .section-title {
+            font-size: 28px;
+            color: var(--secondary);
+            margin-bottom: 30px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid var(--primary);
+            display: inline-block;
+        }
+
+        .department-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        .department-card {
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .department-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+            border-color: var(--primary);
+        }
+
+        .department-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            margin-bottom: 20px;
+            color: white;
+        }
+
+        .science .department-icon {
+            background: linear-gradient(135deg, #f43f5e, #f59e0b);
+        }
+
+        .humanities .department-icon {
+            background: linear-gradient(135deg, #10b981, #3b82f6);
+        }
+
+        .business .department-icon {
+            background: linear-gradient(135deg, #8b5cf6, #ec4899);
+        }
+
+        .department-card h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+
+        .department-card p {
+            color: #64748b;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .resources-list {
+            list-style: none;
+            margin-top: 15px;
+        }
+
+        .resources-list li {
+            padding: 8px 0;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .resources-list li i {
+            color: var(--primary);
+        }
+
+        /* স্টাডি ম্যাটেরিয়াল সেকশন */
+        .study-materials {
+            margin-bottom: 50px;
+        }
+
+        .materials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+
+        .material-card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s;
+            text-align: center;
+            border: 2px solid transparent;
+        }
+
+        .material-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+            border-color: var(--primary);
+        }
+
+        .material-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            margin: 0 auto 20px;
+            color: white;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+        }
+
+        .material-card h4 {
+            font-size: 20px;
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+
+        .material-card p {
+            color: #64748b;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .download-btn {
+            display: inline-block;
+            padding: 10px 20px;
+            background: var(--primary);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .download-btn:hover {
+            background: var(--secondary);
+            transform: translateY(-3px);
+        }
+
+        /* MCQ টেস্ট সেকশন */
+        .mcq-tests {
+            margin-bottom: 50px;
+        }
+
+        .tests-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+
+        .test-card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s;
+            border-left: 5px solid var(--primary);
+        }
+
+        .test-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .test-card h4 {
+            font-size: 20px;
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+
+        .test-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        .test-btn {
+            display: inline-block;
+            padding: 10px 20px;
+            background: var(--success);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .test-btn:hover {
+            background: #22c55e;
+            transform: translateY(-3px);
+        }
+
+        /* ফুটার */
+        .footer {
+            background: var(--dark);
+            color: white;
+            padding: 40px 5%;
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 20px 0 30px;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: #cbd5e1;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        /* রেস্পন্সিভ ডিজাইন */
+        @media (max-width: 1024px) {
+            .department-cards {
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 20px;
+                padding: 15px 20px;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 15px;
+            }
+
+            .login-card {
+                padding: 40px 30px;
+            }
+            
+            .app-title h1 {
+                font-size: 32px;
+            }
+            
+            .logo-icon-large {
+                width: 50px;
+                height: 50px;
+                font-size: 24px;
+            }
+            
+            .social-login {
+                grid-template-columns: 1fr;
+            }
+
+            .welcome-section h1 {
+                font-size: 28px;
+            }
+
+            .section-title {
+                font-size: 24px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .login-card {
+                padding: 30px 20px;
+            }
+            
+            .app-title h1 {
+                font-size: 28px;
+            }
+            
+            .form-options {
+                flex-direction: column;
+                gap: 15px;
+                align-items: flex-start;
+            }
+
+            .department-cards {
+                grid-template-columns: 1fr;
+            }
+
+            .materials-grid, .tests-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-links {
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
+
+        /* হোভার ইফেক্টস */
+        .form-control:hover {
+            border-color: #cbd5e1;
+        }
+
+        .social-btn:active {
+            transform: translateY(-1px);
+        }
+
+        /* ফোকাস স্টাইল */
+        *:focus {
+            outline: none;
+        }
+
+        /* স্ক্রলবার স্টাইল */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--secondary);
+        }
+    </style>
+</head>
+<body>
+    <!-- থ্রিডি ব্যাকগ্রাউন্ড এলিমেন্টস -->
+    <div class="bg-element bg-1"></div>
+    <div class="bg-element bg-2"></div>
+    <div class="bg-element bg-3"></div>
+
+    <!-- নেভিগেশন বার (প্রাথমিকভাবে লুকানো) -->
+    <div class="navbar" id="navbar" style="display: none;">
+        <div class="logo">
+            <div class="logo-icon">
+                <i class="fas fa-graduation-cap"></i>
+            </div>
+            <div class="logo-text">
+                <h2>আসো শিখি</h2>
+                <p>SSC প্রশ্ন ব্যাংক ও সম্পূর্ণ শিক্ষা</p>
+            </div>
+        </div>
+        <div class="nav-links">
+            <a href="#home"><i class="fas fa-home"></i> হোম</a>
+            <a href="#departments"><i class="fas fa-book-open"></i> বিভাগসমূহ</a>
+            <a href="#materials"><i class="fas fa-file-pdf"></i> স্টাডি ম্যাটেরিয়াল</a>
+            <a href="#mcq"><i class="fas fa-question-circle"></i> MCQ টেস্ট</a>
+            <a href="#about"><i class="fas fa-info-circle"></i> সম্পর্কে</a>
+        </div>
+        <div class="user-info">
+            <div class="user-avatar" id="userAvatar">S</div>
+            <div>
+                <div id="userName">স্টুডেন্ট</div>
+                <small id="userType">বিজ্ঞান বিভাগ</small>
+            </div>
+        </div>
+    </div>
+
+    <!-- লগইন কন্টেইনার (প্রাথমিকভাবে দেখা যাবে) -->
+    <div class="login-container" id="loginContainer">
+        <div class="login-card">
+            <!-- অ্যাপ হেডার -->
+            <div class="app-header">
+                <div class="app-logo">
+                    <div class="logo-icon-large">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                </div>
+                <div class="app-title">
+                    <h1>আসো শিখি</h1>
+                    <p>SSC প্রশ্ন ব্যাংক ও সম্পূর্ণ শিক্ষা</p>
+                </div>
+            </div>
+
+            <!-- লগইন ফর্ম -->
+            <form id="loginForm" class="login-form">
+                <div class="form-group">
+                    <label class="form-label" for="username">ইউজারনেম বা ইমেইল</label>
+                    <div class="input-with-icon">
+                        <i class="fas fa-user"></i>
+                        <input type="text" id="username" class="form-control" placeholder="আপনার ইউজারনেম বা ইমেইল দিন" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="password">পাসওয়ার্ড</label>
+                    <div class="input-with-icon">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="password" class="form-control" placeholder="আপনার পাসওয়ার্ড দিন" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="department">আপনার বিভাগ নির্বাচন করুন</label>
+                    <select id="department" class="form-control" required>
+                        <option value="">বিভাগ নির্বাচন করুন</option>
+                        <option value="science">বিজ্ঞান বিভাগ</option>
+                        <option value="humanities">মানবিক বিভাগ</option>
+                        <option value="business">ব্যবসা শিক্ষা বিভাগ</option>
+                    </select>
+                </div>
+
+                <div class="form-options">
+                    <div class="remember-me">
+                        <input type="checkbox" id="remember">
+                        <label for="remember">আমাকে মনে রাখুন</label>
+                    </div>
+                    <a href="#" class="forgot-password">পাসওয়ার্ড ভুলে গেছেন?</a>
+                </div>
+
+                <button type="submit" class="login-btn">
+                    <i class="fas fa-sign-in-alt"></i>
+                    লগইন করুন
+                </button>
+
+                <div class="divider">
+                    <span>বা সোশাল মিডিয়া দিয়ে লগইন করুন</span>
+                </div>
+
+                <div class="social-login">
+                    <button type="button" class="social-btn facebook">
+                        <i class="fab fa-facebook-f"></i>
+                        Facebook
+                    </button>
+                    <button type="button" class="social-btn google">
+                        <i class="fab fa-google"></i>
+                        Google
+                    </button>
+                </div>
+
+                <div class="register-link">
+                    নতুন ব্যবহারকারী? 
+                    <a href="#" id="registerLink">এখনি নিবন্ধন করুন</a>
+                </div>
+            </form>
+
+            <!-- রেজিস্ট্রেশন ফর্ম (প্রাথমিকভাবে লুকানো) -->
+            <form id="registerForm" class="login-form" style="display: none;">
+                <div class="form-group">
+                    <label class="form-label" for="regName">পূর্ণ নাম</label>
+                    <input type="text" id="regName" class="form-control" placeholder="আপনার পূর্ণ নাম দিন" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="regEmail">ইমেইল ঠিকানা</label>
+                    <input type="email" id="regEmail" class="form-control" placeholder="আপনার ইমেইল ঠিকানা দিন" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="regUsername">ইউজারনেম</label>
+                    <input type="text" id="regUsername" class="form-control" placeholder="একটি ইউজারনেম তৈরি করুন" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="regDepartment">বিভাগ নির্বাচন করুন</label>
+                    <select id="regDepartment" class="form-control" required>
+                        <option value="">বিভাগ নির্বাচন করুন</option>
+                        <option value="science">বিজ্ঞান বিভাগ</option>
+                        <option value="humanities">মানবিক বিভাগ</option>
+                        <option value="business">ব্যবসা শিক্ষা বিভাগ</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="regPassword">পাসওয়ার্ড</label>
+                    <input type="password" id="regPassword" class="form-control" placeholder="একটি শক্তিশালী পাসওয়ার্ড দিন" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="regConfirmPassword">পাসওয়ার্ড নিশ্চিত করুন</label>
+                    <input type="password" id="regConfirmPassword" class="form-control" placeholder="পাসওয়ার্ডটি আবার দিন" required>
+                </div>
+
+                <button type="submit" class="login-btn">
+                    <i class="fas fa-user-plus"></i>
+                    নিবন্ধন করুন
+                </button>
+
+                <div class="register-link">
+                    ইতিমধ্যে অ্যাকাউন্ট আছে? 
+                    <a href="#" id="loginLink">লগইন করুন</a>
+                </div>
+            </form>
+
+            <div class="copyright">
+                &copy; ২০২৬ আসো শিখি। সর্বস্বত্ব সংরক্ষিত।
+            </div>
+        </div>
+    </div>
+
+    <!-- মূল কন্টেন্ট (প্রাথমিকভাবে লুকানো) -->
+    <div class="main-content" id="mainContent">
+        <!-- স্বাগতম সেকশন -->
+        <div class="welcome-section" id="home">
+            <h1>স্বাগতম <span id="displayUserName">স্টুডেন্ট</span>!</h1>
+            <p>আসো শিখি প্লাটফর্মে আপনাকে স্বাগতম। এখানে আপনি SSC এর সকল বিভাগের জন্য প্রস্তুতিমূলক উপকরণ পাবেন। বিজ্ঞান, মানবিক এবং ব্যবসা শিক্ষা বিভাগের সম্পূর্ণ গাইডলাইন, PDF বই, MCQ টেস্ট এবং আরও অনেক কিছু একই জায়গায়!</p>
+            <p><strong>বিভাগ:</strong> <span id="displayUserDepartment">বিজ্ঞান বিভাগ</span></p>
+        </div>
+
+        <!-- বিভাগসমূহ -->
+        <div class="departments" id="departments">
+            <h2 class="section-title">বিভাগসমূহ</h2>
+            <div class="department-cards">
+                <!-- বিজ্ঞান বিভাগ -->
+                <div class="department-card science">
+                    <div class="department-icon">
+                        <i class="fas fa-flask"></i>
+                    </div>
+                    <h3>বিজ্ঞান বিভাগ</h3>
+                    <p>পদার্থবিদ্যা, রসায়ন, জীববিদ্যা, গণিত এবং উচ্চতর গণিতের সম্পূর্ণ গাইডলাইন ও প্রস্তুতি উপকরণ।</p>
+                    <ul class="resources-list">
+                        <li><i class="fas fa-file-pdf"></i> পদার্থবিদ্যা - ১ম ও ২য় পত্র PDF</li>
+                        <li><i class="fas fa-file-pdf"></i> রসায়ন - ১ম ও ২য় পত্র PDF</li>
+                        <li><i class="fas fa-file-pdf"></i> জীববিদ্যা - ১ম ও ২য় পত্র PDF</li>
+                        <li><i class="fas fa-file-pdf"></i> উচ্চতর গণিত PDF</li>
+                        <li><i class="fas fa-question-circle"></i> ১০,০০০+ MCQ প্রশ্ন</li>
+                    </ul>
+                </div>
+
+                <!-- মানবিক বিভাগ -->
+                <div class="department-card humanities">
+                    <div class="department-icon">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <h3>মানবিক বিভাগ</h3>
+                    <p>ইতিহাস, ভূগোল, অর্থনীতি, সমাজবিজ্ঞান এবং যুক্তিবিদ্যার সম্পূর্ণ গাইডলাইন ও প্রস্তুতি উপকরণ।</p>
+                    <ul class="resources-list">
+                        <li><i class="fas fa-file-pdf"></i> বাংলাদেশ ও বিশ্বপরিচয় PDF</li>
+                        <li><i class="fas fa-file-pdf"></i> ভূগোল ও পরিবেশ PDF</li>
+                        <li><i class="fas fa-file-pdf"></i> অর্থনীতি PDF</li>
+                        <li><i class="fas fa-file-pdf"></i> সমাজবিজ্ঞান PDF</li>
+                        <li><i class="fas fa-question-circle"></i> ৮,০০০+ MCQ প্রশ্ন</li>
+                    </ul>
+                </div>
+
+                <!-- ব্যবসা শিক্ষা বিভাগ -->
+                <div class="department-card business">
+                    <div class="department-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>ব্যবসা শিক্ষা বিভাগ</h3>
+                    <p>হিসাববিজ্ঞান, ফিন্যান্স, ব্যাংকিং, বিপণন এবং ব্যবসায় সংগঠনের সম্পূর্ণ গাইডলাইন ও প্রস্তুতি উপকরণ।</p>
+                    <ul class="resources-list">
+                        <li><i class="fas fa-file-pdf"></i> হিসাববিজ্ঞান PDF</li>
+                        <li><i class="fas fa-file-pdf"></i> ফিন্যান্স ও ব্যাংকিং PDF</li>
+                        <li><i class="fas fa-file-pdf"></i> ব্যবসায় সংগঠন PDF</li>
+                        <li><i class="fas fa-file-pdf"></i> উৎপাদন ব্যবস্থাপনা PDF</li>
+                        <li><i class="fas fa-question-circle"></i> ৭,৫০০+ MCQ প্রশ্ন</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- স্টাডি ম্যাটেরিয়াল -->
+        <div class="study-materials" id="materials">
+            <h2 class="section-title">স্টাডি ম্যাটেরিয়াল (PDF)</h2>
+            <div class="materials-grid">
+                <div class="material-card">
+                    <div class="material-icon">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <h4>গণিত গাইড</h4>
+                    <p>সম্পূর্ণ গণিত সিলেবাস কভার করে। ৫০০+ পৃষ্ঠা</p>
+                    <a href="#" class="download-btn"><i class="fas fa-download"></i> ডাউনলোড</a>
+                </div>
+                <div class="material-card">
+                    <div class="material-icon">
+                        <i class="fas fa-atom"></i>
+                    </div>
+                    <h4>পদার্থবিজ্ঞান</h4>
+                    <p>১ম ও ২য় পত্রের সম্পূর্ণ গাইড। সমাধান সহ</p>
+                    <a href="#" class="download-btn"><i class="fas fa-download"></i> ডাউনলোড</a>
+                </div>
+                <div class="material-card">
+                    <div class="material-icon">
+                        <i class="fas fa-vial"></i>
+                    </div>
+                    <h4>রসায়ন</h4>
+                    <p>সকল অধ্যায়ের বিস্তারিত আলোচনা। ৪০০+ পৃষ্ঠা</p>
+                    <a href="#" class="download-btn"><i class="fas fa-download"></i> ডাউনলোড</a>
+                </div>
+                <div class="material-card">
+                    <div class="material-icon">
+                        <i class="fas fa-dna"></i>
+                    </div>
+                    <h4>জীববিজ্ঞান</h4>
+                    <p>চিত্রসহ জীববিজ্ঞানের সম্পূর্ণ গাইডলাইন</p>
+                    <a href="#" class="download-btn"><i class="fas fa-download"></i> ডাউনলোড</a>
+                </div>
+                <div class="material-card">
+                    <div class="material-icon">
+                        <i class="fas fa-globe-asia"></i>
+                    </div>
+                    <h4>ভূগোল</h4>
+                    <p>বাংলাদেশ ও বিশ্বের ভূগোল। মানচিত্র সহ</p>
+                    <a href="#" class="download-btn"><i class="fas fa-download"></i> ডাউনলোড</a>
+                </div>
+                <div class="material-card">
+                    <div class="material-icon">
+                        <i class="fas fa-landmark"></i>
+                    </div>
+                    <h4>ইতিহাস</h4>
+                    <p>বাংলাদেশ ও বিশ্ব ইতিহাসের Timeline সহ</p>
+                    <a href="#" class="download-btn"><i class="fas fa-download"></i> ডাউনলোড</a>
+                </div>
+                <div class="material-card">
+                    <div class="material-icon">
+                        <i class="fas fa-calculator"></i>
+                    </div>
+                    <h4>হিসাববিজ্ঞান</h4>
+                    <p>সম্পূর্ণ হিসাববিজ্ঞান গাইড। উদাহরণ সহ</p>
+                    <a href="#" class="download-btn"><i class="fas fa-download"></i> ডাউনলোড</a>
+                </div>
+                <div class="material-card">
+                    <div class="material-icon">
+                        <i class="fas fa-comments-dollar"></i>
+                    </div>
+                    <h4>অর্থনীতি</h4>
+                    <p>মৌলিক ও ব্যবহারিক অর্থনীতি গাইড</p>
+                    <a href="#" class="download-btn"><i class="fas fa-download"></i> ডাউনলোড</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- MCQ টেস্ট -->
+        <div class="mcq-tests" id="mcq">
+            <h2 class="section-title">MCQ প্র্যাকটিস টেস্ট</h2>
+            <div class="tests-grid">
+                <div class="test-card">
+                    <h4>গণিত MCQ টেস্ট</h4>
+                    <div class="test-info">
+                        <span><i class="fas fa-question-circle"></i> ১০০টি প্রশ্ন</span>
+                        <span><i class="fas fa-clock"></i> ৬০ মিনিট</span>
+                    </div>
+                    <p>বিগত বছরের প্রশ্ন ও মডেল টেস্ট</p>
+                    <a href="#" class="test-btn"><i class="fas fa-play-circle"></i> শুরু করুন</a>
+                </div>
+                <div class="test-card">
+                    <h4>বাংলা MCQ টেস্ট</h4>
+                    <div class="test-info">
+                        <span><i class="fas fa-question-circle"></i> ১০০টি প্রশ্ন</span>
+                        <span><i class="fas fa-clock"></i> ৬০ মিনিট</span>
+                    </div>
+                    <p>ব্যাকরণ ও সাহিত্য অংশ</p>
+                    <a href="#" class="test-btn"><i class="fas fa-play-circle"></i> শুরু করুন</a>
+                </div>
+                <div class="test-card">
+                    <h4>ইংরেজি MCQ টেস্ট</h4>
+                    <div class="test-info">
+                        <span><i class="fas fa-question-circle"></i> ১০০টি প্রশ্ন</span>
+                        <span><i class="fas fa-clock"></i> ৬০ মিনিট</span>
+                    </div>
+                    <p>Grammar, Vocabulary ও Comprehension</p>
+                    <a href="#" class="test-btn"><i class="fas fa-play-circle"></i> শুরু করুন</a>
+                </div>
+                <div class="test-card">
+                    <h4>বিজ্ঞান MCQ টেস্ট</h4>
+                    <div class="test-info">
+                        <span><i class="fas fa-question-circle"></i> ১৫০টি প্রশ্ন</span>
+                        <span><i class="fas fa-clock"></i> ৯০ মিনিট</span>
+                    </div>
+                    <p>পদার্থ, রসায়ন ও জীববিজ্ঞান</p>
+                    <a href="#" class="test-btn"><i class="fas fa-play-circle"></i> শুরু করুন</a>
+                </div>
+                <div class="test-card">
+                    <h4>সাধারণ জ্ঞান MCQ</h4>
+                    <div class="test-info">
+                        <span><i class="fas fa-question-circle"></i> ২০০টি প্রশ্ন</span>
+                        <span><i class="fas fa-clock"></i> ১২০ মিনিট</span>
+                    </div>
+                    <p>বাংলাদেশ ও আন্তর্জাতিক বিষয়</p>
+                    <a href="#" class="test-btn"><i class="fas fa-play-circle"></i> শুরু করুন</a>
+                </div>
+                <div class="test-card">
+                    <h4>বিভাগভিত্তিক MCQ</h4>
+                    <div class="test-info">
+                        <span><i class="fas fa-question-circle"></i> বিভাগ অনুযায়ী</span>
+                        <span><i class="fas fa-clock"></i> পরিবর্তনশীল</span>
+                    </div>
+                    <p>আপনার বিভাগের সম্পূর্ণ MCQ টেস্ট</p>
+                    <a href="#" class="test-btn"><i class="fas fa-play-circle"></i> শুরু করুন</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- ফুটার -->
+        <div class="footer" id="about">
+            <div class="footer-content">
+                <h3>আসো শিখি - SSC প্রস্তুতি প্লাটফর্ম</h3>
+                <p>বিজ্ঞান, মানবিক ও ব্যবসা শিক্ষা বিভাগের শিক্ষার্থীদের জন্য সম্পূর্ণ বিনামূল্যে শিক্ষা উপকরণ</p>
+                <div class="footer-links">
+                    <a href="#home"><i class="fas fa-home"></i> হোম</a>
+                    <a href="#departments"><i class="fas fa-book-open"></i> বিভাগসমূহ</a>
+                    <a href="#materials"><i class="fas fa-file-pdf"></i> PDF ম্যাটেরিয়াল</a>
+                    <a href="#mcq"><i class="fas fa-question-circle"></i> MCQ টেস্ট</a>
+                    <a href="#"><i class="fas fa-envelope"></i> যোগাযোগ</a>
+                    <a href="#"><i class="fas fa-shield-alt"></i> গোপনীয়তা নীতি</a>
+                </div>
+                <p>&copy; ২০২৩ আসো শিখি। সর্বস্বত্ব সংরক্ষিত।</p>
+                <p>এই ওয়েবসাইটটি শিক্ষামূলক উদ্দেশ্যে তৈরি করা হয়েছে।</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // DOM লোড হওয়ার পর
+        document.addEventListener('DOMContentLoaded', function() {
+            const loginForm = document.getElementById('loginForm');
+            const registerForm = document.getElementById('registerForm');
+            const registerLink = document.getElementById('registerLink');
+            const loginLink = document.getElementById('loginLink');
+            const loginContainer = document.getElementById('loginContainer');
+            const mainContent = document.getElementById('mainContent');
+            const navbar = document.getElementById('navbar');
+            const userAvatar = document.getElementById('userAvatar');
+            const userName = document.getElementById('userName');
+            const userType = document.getElementById('userType');
+            const displayUserName = document.getElementById('displayUserName');
+            const displayUserDepartment = document.getElementById('displayUserDepartment');
+            
+            // ফর্ম স্যুইচ ফাংশন
+            function showLoginForm() {
+                loginForm.style.display = 'block';
+                registerForm.style.display = 'none';
+                loginForm.style.animation = 'fadeInUp 0.5s ease';
+            }
+            
+            function showRegisterForm() {
+                loginForm.style.display = 'none';
+                registerForm.style.display = 'block';
+                registerForm.style.animation = 'fadeInUp 0.5s ease';
+            }
+            
+            // ওয়েবসাইট কন্টেন্ট দেখানোর ফাংশন
+            function showWebsiteContent(username, department) {
+                loginContainer.style.display = 'none';
+                mainContent.style.display = 'block';
+                navbar.style.display = 'flex';
+                
+                // ইউজার ইনফো আপডেট
+                const name = username || 'স্টুডেন্ট';
+                const dept = department || 'বিজ্ঞান বিভাগ';
+                const deptText = department === 'science' ? 'বিজ্ঞান বিভাগ' : 
+                               department === 'humanities' ? 'মানবিক বিভাগ' : 
+                               department === 'business' ? 'ব্যবসা শিক্ষা বিভাগ' : 'বিজ্ঞান বিভাগ';
+                
+                userAvatar.textContent = name.charAt(0).toUpperCase();
+                userName.textContent = name;
+                userType.textContent = deptText;
+                displayUserName.textContent = name;
+                displayUserDepartment.textContent = deptText;
+            }
+            
+            // ইভেন্ট লিসেনার
+            registerLink.addEventListener('click', function(e) {
+                e.preventDefault();
+                showRegisterForm();
+            });
+            
+            loginLink.addEventListener('click', function(e) {
+                e.preventDefault();
+                showLoginForm();
+            });
+            
+            // লগইন ফর্ম সাবমিশন
+            loginForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const username = document.getElementById('username').value;
+                const password = document.getElementById('password').value;
+                const department = document.getElementById('department').value;
+                const remember = document.getElementById('remember').checked;
+                
+                // ভ্যালিডেশন
+                if (!username || !password || !department) {
+                    alert('দয়া করে ইউজারনেম, পাসওয়ার্ড এবং বিভাগ নির্বাচন করুন।');
+                    return;
+                }
+                
+                // ডেমো ক্রেডেনশিয়ালস চেক
+                const demoCredentials = [
+                    {user: 'Tanvir', pass: '123456'},
+                    {user: 'demo', pass: 'demo'},
+                    {user: 'test', pass: 'test'}
+                ];
+                
+                const isValid = demoCredentials.some(cred => 
+                    (username === cred.user || username === `${cred.user}@gmail.com`) && 
+                    password === cred.pass
+                );
+                
+                if (!isValid && username !== 'admin' && password !== 'admin') {
+                    alert('ভুল ইউজারনেম বা পাসওয়ার্ড। ডেমো জন্য ব্যবহার করুন: Tanvir / 123456');
+                    return;
+                }
+                
+                // লগইন সফল - ওয়েবসাইট কন্টেন্ট দেখান
+                showWebsiteContent(username, department);
+                
+                // ব্রাউজার স্টোরেজে সংরক্ষণ
+                if (remember) {
+                    localStorage.setItem('asoShikhiUser', JSON.stringify({
+                        username: username,
+                        department: department
+                    }));
+                }
+                
+                // স্ক্রল টপে নিয়ে যাওয়া
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+            
+            // রেজিস্ট্রেশন ফর্ম সাবমিশন
+            registerForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const name = document.getElementById('regName').value;
+                const email = document.getElementById('regEmail').value;
+                const username = document.getElementById('regUsername').value;
+                const department = document.getElementById('regDepartment').value;
+                const password = document.getElementById('regPassword').value;
+                const confirmPassword = document.getElementById('regConfirmPassword').value;
+                
+                // ভ্যালিডেশন
+                if (password !== confirmPassword) {
+                    alert('পাসওয়ার্ড মিলেনি। আবার চেষ্টা করুন।');
+                    return;
+                }
+                
+                if (!name || !email || !username || !password || !department) {
+                    alert('দয়া করে সব তথ্য দিন।');
+                    return;
+                }
+                
+                // রেজিস্ট্রেশন সফল
+                alert('নিবন্ধন সফল হয়েছে! এখন লগইন করুন।');
+                showLoginForm();
+                
+                // ফর্ম রিসেট
+                registerForm.reset();
+            });
+            
+            // সোশাল লগইন বাটন
+            document.querySelectorAll('.social-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const platform = this.classList.contains('facebook') ? 'Facebook' : 'Google';
+                    alert(`${platform} লগইন সিস্টেম শীঘ্রই আসছে!`);
+                });
+            });
+            
+            // ফরগট পাসওয়ার্ড লিঙ্ক
+            document.querySelector('.forgot-password').addEventListener('click', function(e) {
+                e.preventDefault();
+                alert('পাসওয়ার্ড রিসেট লিঙ্ক আপনার ইমেইলে পাঠানো হবে।');
+            });
+            
+            // PDF ডাউনলোড লিঙ্ক
+            document.querySelectorAll('.download-btn').forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    alert('PDF ডাউনলোড শুরু হয়েছে! (ডেমো ভার্সন)');
+                });
+            });
+            
+            // MCQ টেস্ট শুরু বাটন
+            document.querySelectorAll('.test-btn').forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    alert('MCQ টেস্ট শুরু হবে! (ডেমো ভার্সন)');
+                });
+            });
+            
+            // ব্রাউজার স্টোরেজ থেকে ইউজার ডেটা লোড
+            const savedUser = localStorage.getItem('asoShikhiUser');
+            if (savedUser) {
+                const userData = JSON.parse(savedUser);
+                document.getElementById('username').value = userData.username;
+                document.getElementById('department').value = userData.department;
+                document.getElementById('remember').checked = true;
+            }
+            
+            // ডেমো অ্যাকাউন্ট দিয়ে স্বয়ংক্রিয় লগইনের অপশন
+            const demoLoginBtn = document.createElement('button');
+            demoLoginBtn.innerHTML = '<i class="fas fa-user-check"></i> ডেমো অ্যাকাউন্টে লগইন করুন';
+            demoLoginBtn.style.cssText = `
+                width: 100%;
+                padding: 12px;
+                background: linear-gradient(135deg, #10b981, #3b82f6);
+                color: white;
+                border: none;
+                border-radius: 8px;
+                font-weight: 600;
+                cursor: pointer;
+                margin-top: 15px;
+                transition: all 0.3s;
+            `;
+            demoLoginBtn.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-2px)';
+                this.style.boxShadow = '0 10px 20px rgba(16, 185, 129, 0.3)';
+            });
+            demoLoginBtn.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0)';
+                this.style.boxShadow = 'none';
+            });
+            demoLoginBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                document.getElementById('username').value = 'Tanvir';
+                document.getElementById('password').value = '123456';
+                document.getElementById('department').value = 'science';
+                document.getElementById('remember').checked = true;
+                alert('ডেমো ক্রেডেনশিয়ালস যোগ করা হয়েছে। এখন লগইন বাটনে ক্লিক করুন।');
+            });
+            
+            // লগইন ফর্মের নিচে ডেমো বাটন যোগ
+            loginForm.appendChild(demoLoginBtn);
+            
+            // ইনিশিয়াল ফর্ম সেটআপ
+            showLoginForm();
+            
+            // ডেমো ক্রেডেনশিয়ালস
+            console.log('ডেমো ক্রেডেনশিয়ালস:');
+            console.log('১. ইউজারনেম: Tanvir/ পাসওয়ার্ড: 123456');
+            console.log('২. ইউজারনেম: demo / পাসওয়ার্ড: demo');
+            console.log('৩. ইউজারনেম: test / পাসওয়ার্ড: test');
+            console.log('৪. ইউজারনেম: admin / পাসওয়ার্ড: admin');
+        });
+    </script>
+</body>
+</html>
